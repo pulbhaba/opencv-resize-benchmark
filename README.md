@@ -36,20 +36,23 @@ CPU fallback as GPU performance.
 ## Example run
 
 Measured on 2026-12-04 with the default 4000 × 3000 synthetic image and 100
-resizes to 1024 × 768:
+resizes to 1024 × 768. OpenCV reported OpenCL available and enabled, using the
+Intel UHD Graphics 620:
 
 | Test | Total time (s) | Average (ms/image) | Process CPU (%) |
 | --- | ---: | ---: | ---: |
-| CPU / NumPy | 0.435 | 4.349 | 709.6 |
-| GPU / UMat | Skipped | — | — |
-| UMat + transfers | Skipped | — | — |
+| CPU / NumPy | 0.511 | 5.114 | 553.0 |
+| GPU / UMat | 0.158 | 1.580 | 176.8 |
+| UMat + transfers | 5.698 | 56.977 | 104.1 |
 
-OpenCL was unavailable and remained disabled in this run, so the UMat results
-were skipped. These numbers are a CPU-only example; they do not measure Intel
-UHD GPU performance.
+The resident UMat run uploads the source before timing and downloads the final
+result once to synchronize. The transfer-inclusive run uploads and downloads
+each iteration. These timings are specific to this machine and workload; the
+process CPU percentage is host-side utilization, not GPU utilization.
 
-Environment: Intel Core i7-8550U (8 logical CPUs), Python 3.12.3, OpenCV 5.1.0,
-NumPy 2.5.5, and psutil 7.2.2. Results vary by hardware and OpenCV build.
+Environment: Intel Core i7-8550U (8 logical CPUs), Intel OpenCL driver 23.43.027642,
+Linux kernel 6.14.0-37-generic, Python 3.12.3, OpenCV 5.1.0, NumPy 2.5.5, and
+psutil 7.2.2. Results vary by hardware, driver, and OpenCV build.
 
 ## License
 
