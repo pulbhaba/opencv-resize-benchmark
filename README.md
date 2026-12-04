@@ -33,6 +33,24 @@ report GPU utilization. If OpenCL is unavailable or cannot be enabled, the
 script reports this and skips the UMat measurements instead of presenting a
 CPU fallback as GPU performance.
 
+## Example run
+
+Measured on 2026-12-04 with the default 4000 × 3000 synthetic image and 100
+resizes to 1024 × 768:
+
+| Test | Total time (s) | Average (ms/image) | Process CPU (%) |
+| --- | ---: | ---: | ---: |
+| CPU / NumPy | 0.435 | 4.349 | 709.6 |
+| GPU / UMat | Skipped | — | — |
+| UMat + transfers | Skipped | — | — |
+
+OpenCL was unavailable and remained disabled in this run, so the UMat results
+were skipped. These numbers are a CPU-only example; they do not measure Intel
+UHD GPU performance.
+
+Environment: Intel Core i7-8550U (8 logical CPUs), Python 3.12.3, OpenCV 5.1.0,
+NumPy 2.5.5, and psutil 7.2.2. Results vary by hardware and OpenCV build.
+
 ## License
 
 Licensed under the GNU General Public License, version 3 only. See [LICENSE](LICENSE).
