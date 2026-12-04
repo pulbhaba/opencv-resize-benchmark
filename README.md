@@ -54,6 +54,9 @@ Environment: Intel Core i7-8550U (8 logical CPUs), Intel OpenCL driver 23.43.027
 Linux kernel 6.14.0-37-generic, Python 3.12.3, OpenCV 5.1.0, NumPy 2.5.5, and
 psutil 7.2.2. Results vary by hardware, driver, and OpenCV build.
 
+For a proposed PyOpenCL package that uses shared virtual memory on this GPU,
+see [the design note](docs/intel-uhd-opencl-design.md).
+
 ## License
 
 Licensed under the GNU General Public License, version 3 only. See [LICENSE](LICENSE).
